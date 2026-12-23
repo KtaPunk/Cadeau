@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Une image cachée sous la lune</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #10172b;
+      font-family: sans-serif;
+    }
+
+    .scene {
+      position: relative;
+      width: min(900px, 96vw);
+    }
+
+    .scene img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    /* Place le bouton sur la lune; ajuste top/right au besoin. */
+    .moon-button {
+      position: absolute;
+      top: 3%;
+      left: 5%;
+      width: 9%;
+      aspect-ratio: 1;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .moon-button:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 5px;
+    }
+
+    .reveal {
+      display: none;
+      margin-top: 14px;
+    }
+
+    .reveal.visible {
+      display: block;
+    }
+
+    .hint {
+      color: white;
+      text-align: center;
+      margin: 10px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <img src="chateauprague.png" alt="Illustration poétique de la cité">
+
+    <button class="moon-button" id="moon"
+            aria-label="Révéler l’image cachée"
+            aria-expanded="false"></button>
+
+    <div class="reveal" id="hiddenImage">
+      <img src="lediableaucorps.png" alt="Image cachée révélée par la lune">
+    </div>
+
+    <p class="hint">« Quel astre, touché sans bruit, fait chanter l’or caché des secrets ? »</p>
+  </main>
+
+  <script>
+    const button = document.getElementById("moon");
+    const hiddenImage = document.getElementById("hiddenImage");
+    const correctPassword = "Prague";
+
+    button.addEventListener("click", () => {
+      if (hiddenImage.classList.contains("visible")) {
+        hiddenImage.classList.remove("visible");
+        button.setAttribute("aria-expanded", "false");
+        return;
+      }
+
+      const enteredPassword = prompt("Mot de passe :");
+
+      if (enteredPassword !== null &&
+          enteredPassword.trim().toLowerCase() === "prague") {
+        hiddenImage.classList.add("visible");
+        button.setAttribute("aria-expanded", "true");
+      } else if (enteredPassword !== null) {
+        alert("Mot de passe incorrect.");
+      }
+    });
+  </script>
+</body>
+</html>
+
